@@ -19,6 +19,8 @@ Dec 8 low ($1,407).
 
 import os
 
+MAX_CHARS = 240  # entry gate: /output/entry.txt must be 1-240 chars
+
 ENTRY = (
     "ETH climbs tomorrow toward $1,467 as today's Fed rate decision "
     "triggers short-covering after the $1,243 weekend flush. "
@@ -27,6 +29,7 @@ ENTRY = (
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry length {len(ENTRY)} outside 1-{MAX_CHARS}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
